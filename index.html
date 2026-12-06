@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una experiencia personalizada para alguien especial."> 
+    
+    <title>A Christmas Moment</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/main.js" defer></script> 
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#home" class="logo">
+            A Christmas Moment
+        </a>
+        <div class="music-control">
+            <button id="music-toggle" type="button" aria-label="Reproducir música">
+                ♫
+            </button>
+        </div>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">
+                    THE MAGIC OF CHRISTMAS
+                </p>
+
+                <h1>A Christmas Moment</h1>
+                <p class="hero-description">
+                    Una noche especial está por comenzar
+                </p>
+                <button id="start-experience" type="button">
+                    Descrubrir el mensaje
+                </button>
+            </div>
+        </section>
+
+        <section id="greeting" class="greeting">
+            <div class="section-content">
+                <p class="eyebrow">
+                    UN MENSAJE ESPECIAL PARA TI
+                </p>
+
+                <h2>
+                    Feliz Navidad, <span id="recipient-name">Amigo</span> 
+                </h2>
+
+                <p class="greeting-description">
+                    Que esta navidad sea una oportunidad
+                    para celebrar la vida, agradecer y compartir.
+                </p>
+            </div>
+
+        </section>
+
+        <section id="message" class="message">
+            <div class="section-content">
+                <p class="eyebrow">
+                   De el corazón
+                </p> 
+                
+
+                <h2>
+                    Unas palabras para ti
+                </h2>
+
+                <p id="personal-message">
+
+                </p>
+            </div>
+        </section>
+
+        <section id="memories" class="memories">
+            <div>
+                <p class="eyebrow">
+                    BEAUTIFUL MEMORIES
+                </p>
+
+                <h2>
+                    Nuestros recuerdos
+                </h2>
+
+                <p class="memories-descrption">
+                    Los momentos especiales merecen
+                    permanecer en nuestros recuerdos
+                </p>
+
+                <div id="photo-gallery" class="photo-gallery">
+                    <!--las fotografías se insertarán de manera dinámica-->
+                </div>
+            </div>
+
+        </section>
+
+        <section id="surprise" class="surprise">
+            <div class="section-content">
+                <p class="eyebrow">
+                    ONE LAST THING
+                </p>
+
+                <h2>
+                    Un úlmito detalle...
+                </h2>
+
+                <p>
+                    Por que siempre hay algo más que queremos decir.
+                </p>
+
+                <button id="reveal-surprise" type="button">
+                    Descrubrir sorpresa
+                </button>
+
+                <div id="surprise-content" hidden>
+                    <p id="surprise-message"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <audio id="background-music" loop>
+        <source src="assets/audio/" type="audio/mpeg">
+        Tu navegador no soporta la reproducción de audio
+    </audio>
+
+    <footer class="site-footer">
+        <p>
+            Hecho con amor
+        </p>
+        <p>
+            © 2026 A Christmas Moment
+        </p>
+    </footer>
+</body>
+</html>
