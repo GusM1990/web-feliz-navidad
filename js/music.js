@@ -1,51 +1,30 @@
-
-/* ========================================
-   CONTROL DE MÚSICA
-======================================== */
+/* CONTROL DE MÚSICA
+   La fuente de la verdad es music.paused; los eventos play/pause mantienen el botón sincronizado. */
 
 function initializeMusic() {
-
     const music = document.getElementById("background-music");
-    const musicButton = document.getElementById("music-toggle");
+    const button = document.getElementById("music-toggle");
 
-    let isPlaying = false;
+    const actualizarBoton = () => {
+        const sonando = !music.paused;
+        button.textContent = sonando ? "Ⅱ" : "♫";
+        button.setAttribute("aria-label", sonando ? "Pausar música" : "Reproducir música");
+    };
 
-    musicButton.addEventListener("click", async () => {
-
-        try {
-
-            if (!isPlaying) {
-
-                await music.play();
-
-                isPlaying = true;
-
-                musicButton.textContent = "Ⅱ";
-                musicButton.setAttribute("aria-label", "Pausar música");
-
-            } else {
-
-                music.pause();
-
-                isPlaying = false;
-
-                musicButton.textContent = "♫";
-                musicButton.setAttribute("aria-label", "Reproducir música");
-
-            }
-
-        } catch (error) {
-
-            console.error("No se pudo reproducir la música:", error);
-
+    button.addEventListener("click", () => {
+        if (music.paused) {
+            music.play().catch(error => console.error("No se pudo reproducir la música:", error));
+        } else {
+            music.pause();
         }
-
     });
 
-    // Mantener sincronizado el estado
-    music.addEventListener("ended", () => {
-        isPlaying = false;
-        musicButton.textContent = "♫";
-    });
+    music.addEventListener("play", actualizarBoton);
+    music.addEventListener("pause", actualizarBoton);
+}
 
+// Se llama desde el botón "Descubrir el mensaje": ese clic permite iniciar el audio
+function startMusic() {
+    const music = document.getElementById("background-music");
+    if (music.paused) music.play().catch(() => {});
 }

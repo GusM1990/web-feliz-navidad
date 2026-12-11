@@ -1,113 +1,26 @@
 /*===================
-Animaciones generales
+Animaciones
 ===================*/
-
-/*Aparición progresiva*/
-@keyframes fadeIn{
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+/* "translate" es una propiedad aparte de "transform": así el hover del botón sigue funcionando */
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes goldenGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(232, 190, 114, 0.15); }
+    50%      { text-shadow: 0 0 25px rgba(232, 190, 114, 0.45); }
 }
 
-/*Entrada desde abajo*/
-@keyframes fadeUp{
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+.hero-content { animation: fadeUp 1.4s ease both; }
+.site-header  { animation: fadeIn 1.5s ease both; }
+.hero h1      { animation: goldenGlow 4s ease-in-out infinite; }
+#start-experience { animation: float 4s ease-in-out infinite; }
 
-/*Movimiento vertical suave*/
-@keyframes float{
-    0%, 100% {
-        transform: translateY(0);
-    }
+/* Nieve (se dibuja con js/effects.js) */
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-    50% {
-        transform: translateY(-10px);
-    }
-}
+/* Confeti de la sorpresa */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 
-/*Ca+ida de nieve*/
-@keyframes snowfall{
-    from {
-        background-position: 
-        0 0,
-        0 0;
-    }
-
-    to {
-        background-position:
-        100px 100vh,
-        -100px 100vh;
-    }
-}
-
-/*Resplandor dorado*/
-@keyframes goldenGlow{
-    0%, 100%{
-        text-shadow: 0 0 10px rgba(232, 190, 114, 0.15);
-    }
-
-    50% {
-        text-shadow: 0 0 25px rgb(232, 190, 114, 0.45);
-    }
-}
-
-/*=======================
-Aplicación de animaciones
-=======================*/
-
-/*Entrada de contenido principal*/
-.hero-content {
-    animation: fadeUp 1.4s ease both;
-}
-
-/*Aparición del encabezado*/
-.site-header {
-    animation: fadeIn 1.5s ease both;
-}
-
-/*Resplandor del título*/
-.hero h1{
-    animation: goldenGlow 4s ease-in-out infinite;
-}
-
-/*Movimiento suave del botón*/
-#start-experience {
-    animation: float 4s ease-in-out infinite;
-}
-
-/*Nieve decorativa*/
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-
-    background-image: 
-    radial-gradient(2px 2px at 20px 30px, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 80px 120px, white 50%, transparent 100%);
-
-    background-size: 200px 200px, 300px 300px;
-    opacity: 0.35;
-
-    animation: snowfall 18s linear infinite;
-}
-
-/*El contenido debe estar sobre la nieve*/
-.hero-content,
-.site-header {
-    position: relative;
-    z-index: 2;
-}
-
+/* Aparición al hacer scroll (solo si hay JavaScript) */
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }

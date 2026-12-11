@@ -3,124 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Una experiencia personalizada para alguien especial."> 
-    
+    <script>document.documentElement.classList.add("js");</script>
+
     <title>A Christmas Moment</title>
+    <meta name="description" content="Un mensaje de Navidad hecho para ti.">
+    <meta name="theme-color" content="#081426">
+
+    <!-- Que Google y otros buscadores NO indexen la página -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+
+    <!-- Vista previa al compartir en WhatsApp (cambia TU-USUARIO; la imagen debe medir ~1200x630 y pesar menos de 300 KB) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Un mensaje de Navidad para ti">
+    <meta property="og:description" content="Abre el link y descubre tu sorpresa.">
+    <meta property="og:image" content="https://gusm1990.github.io/web-feliz-navidad/assets/images/background/fondo.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
 
-<script src="data/greetings.js" defer></script>
-<script src="js/personalization.js" defer></script>
-<script src="js/music.js" defer></script>
-<script src="js/surprise.js" defer></script>
-<script src="js/main.js" defer></script>
+    <script src="js/personalization.js" defer></script>
+    <script src="js/music.js" defer></script>
+    <script src="js/surprise.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
     <header class="site-header">
-        <a href="#home" class="logo">
-            A Christmas Moment
-        </a>
+        <a href="#home" class="logo">A Christmas Moment</a>
         <div class="music-control">
-            <button id="music-toggle" type="button" aria-label="Reproducir música">
-                ♫
-            </button>
+            <button id="music-toggle" type="button" aria-label="Reproducir música">♫</button>
         </div>
     </header>
+
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <p class="eyebrow">
-                    THE MAGIC OF CHRISTMAS
-                </p>
-
+                <p class="eyebrow">LA MAGIA DE LA NAVIDAD</p>
                 <h1>A Christmas Moment</h1>
-                <p class="hero-description">
-                    Una noche especial está por comenzar
-                </p>
-                <button id="start-experience" type="button">
-                    Descrubrir el mensaje
-                </button>
+                <p class="hero-description">Una noche especial está por comenzar</p>
+                <p id="countdown" class="countdown"></p>
+                <button id="start-experience" type="button">Descubrir el mensaje</button>
             </div>
         </section>
 
-        <section id="greeting" class="greeting">
+        <section id="greeting" class="greeting reveal">
             <div class="section-content">
-                <p class="eyebrow">
-                    UN MENSAJE ESPECIAL PARA TI
-                </p>
-
-                <h2>
-                    Feliz Navidad, <span id="recipient-name">Amigo</span> 
-                </h2>
-
-                <p class="greeting-description">
-                    Que esta navidad sea una oportunidad
-                    para celebrar la vida, agradecer y compartir.
-                </p>
+                <p class="eyebrow">UN MENSAJE ESPECIAL PARA TI</p>
+                <h2>Feliz Navidad, <span id="recipient-name">Alguien especial</span></h2>
+                <p>Que esta Navidad sea una oportunidad para celebrar la vida, agradecer y compartir.</p>
             </div>
-
         </section>
 
-        <section id="message" class="message">
+        <section id="message" class="message reveal">
             <div class="section-content">
-                <p class="eyebrow">
-                   De el corazón
-                </p> 
-                
-
-                <h2>
-                    Unas palabras para ti
-                </h2>
-
-                <p id="personal-message">
-
-                </p>
+                <p class="eyebrow">DEL CORAZÓN</p>
+                <h2>Unas palabras para ti</h2>
+                <p id="personal-message"></p>
             </div>
         </section>
 
-        <section id="memories" class="memories">
-            <div>
-                <p class="eyebrow">
-                    BEAUTIFUL MEMORIES
-                </p>
-
-                <h2>
-                    Nuestros recuerdos
-                </h2>
-
-                <p class="memories-descrption">
-                    Los momentos especiales merecen
-                    permanecer en nuestros recuerdos
-                </p>
-
-                <div id="photo-gallery" class="photo-gallery">
-                    <!--las fotografías se insertarán de manera dinámica-->
-                </div>
-            </div>
-
-        </section>
-
-        <section id="surprise" class="surprise">
+        <section id="memories" class="memories reveal">
             <div class="section-content">
-                <p class="eyebrow">
-                    ONE LAST THING
-                </p>
+                <p class="eyebrow">HERMOSOS RECUERDOS</p>
+                <h2>Nuestros recuerdos</h2>
+                <p>Los momentos especiales merecen permanecer en nuestros recuerdos.</p>
+                <div id="photo-gallery" class="photo-gallery"><!-- fotos dinámicas --></div>
+            </div>
+        </section>
 
-                <h2>
-                    Un úlmito detalle...
-                </h2>
-
-                <p>
-                    Por que siempre hay algo más que queremos decir.
-                </p>
-
-                <button id="reveal-surprise" type="button">
-                    Descrubrir sorpresa
-                </button>
-
+        <section id="surprise" class="surprise reveal">
+            <div class="section-content">
+                <p class="eyebrow">UN ÚLTIMO DETALLE</p>
+                <h2>Un último detalle...</h2>
+                <p>Porque siempre hay algo más que queremos decir.</p>
+                <button id="reveal-surprise" type="button">Descubrir sorpresa</button>
                 <div id="surprise-content" hidden>
                     <p id="surprise-message"></p>
                 </div>
@@ -128,18 +88,14 @@
         </section>
     </main>
 
-    <audio id="background-music" loop>
+    <audio id="background-music" loop preload="none">
         <source src="assets/audio/Christmas.mp3" type="audio/mpeg">
         Tu navegador no soporta la reproducción de audio
     </audio>
 
     <footer class="site-footer">
-        <p>
-            Hecho con amor
-        </p>
-        <p>
-            © 2026 A Christmas Moment
-        </p>
+        <p>Hecho con amor</p>
+        <p>© 2026 A Christmas Moment</p>
     </footer>
 </body>
 </html>

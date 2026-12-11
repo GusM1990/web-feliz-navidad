@@ -1,74 +1,60 @@
 /*==============================
 Personalización del destinatario
+Cada persona tiene su propio archivo: data/<codigo>.json
+Link de ejemplo: https://TU-USUARIO.github.io/web-feliz-navidad/?id=<codigo>
 ==============================*/
 
-function loadPersonalization() {
-    //1. Obtener los parámetros de la URL
+// Solo se aceptan códigos de 6 a 12 letras/números (evita rutas raras en el link)
+const ID_VALIDO = /^[a-z0-9]{6,12}$/;
+
+const DESTINATARIO_POR_DEFECTO = {
+    name: "Alguien especial",
+    message: "Que esta Navidad esté llena de paz, amor y felicidad.",
+    surprise: "¡Te deseo una Feliz Navidad!",
+    photos: []
+};
+
+async function loadPersonalization() {
     const params = new URLSearchParams(window.location.search);
+    const id = (params.get("id") || "").trim().toLowerCase();
 
-    //2. Obtener el identificador
-    const recipientId = params.get("id");
+    let recipient = DESTINATARIO_POR_DEFECTO;
 
-    //3. Buscar los datos del destinatario
-    const recipient = greetings[recipientId];
-
-    //4. Obtener los elementos HTML
-    const recipientName = document.getElementById("recipient-name");
-    const personalMessage = document.getElementById("personal-message");
-    const surpriseMessage = document.getElementById("surprise-message");
-
-    //5. Validar si existe el destinatario
-    if(!recipient){
-        recipientName.textContent = "Alguien especial";
-        personalMessage.textContent = "Que esta navidad esté llena de paz, amor y felicidad";
-        surpriseMessage.textContent = "¡Te deseo una Feliz Navidad!";
-        renderGallery([]);
-        return;
+    if (ID_VALIDO.test(id)) {
+        try {
+            const respuesta = await fetch(`data/${id}.json`);
+            if (respuesta.ok) recipient = await respuesta.json();
+        } catch (error) {
+            console.error("No se pudieron cargar los datos:", error);
+        }
     }
 
-     // 6. Mostrar los datos personalizados
-    recipientName.textContent = recipient.name;
+    // textContent (no innerHTML) para que el contenido nunca se interprete como código
+    document.getElementById("recipient-name").textContent = recipient.name;
+    document.getElementById("personal-message").textContent = recipient.message;
+    document.getElementById("surprise-message").textContent = recipient.surprise;
 
-    personalMessage.textContent = recipient.message;
-
-    surpriseMessage.textContent = recipient.surprise;
-
-    // 7. Cargar las fotografías
-    renderGallery(recipient.photos);
+    // Las fotos viven en assets/images/<codigo>/
+    renderGallery((recipient.photos || []).map(foto => `assets/images/recipients/${id}/${foto}`));
 }
 
-
-/* ========================================
-   GALERÍA DE FOTOGRAFÍAS
-======================================== */
-
 function renderGallery(photos) {
-
     const gallery = document.getElementById("photo-gallery");
-
-    // Limpiar la galería
     gallery.innerHTML = "";
 
-    // Si no hay fotografías
-    if (!photos || photos.length === 0) {
-
+    if (photos.length === 0) {
         gallery.textContent = "Los mejores recuerdos viven en el corazón.";
-
         return;
     }
 
-    // Crear las imágenes dinámicamente
     photos.forEach((photo, index) => {
-
         const image = document.createElement("img");
-
         image.src = photo;
-
         image.alt = `Recuerdo especial ${index + 1}`;
-
         image.loading = "lazy";
-
+        image.decoding = "async";
+        // Si una foto no carga, se quita en lugar de mostrar un ícono roto
+        image.addEventListener("error", () => image.remove());
         gallery.appendChild(image);
-
     });
 }
